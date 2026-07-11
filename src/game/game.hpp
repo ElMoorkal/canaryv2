@@ -352,8 +352,10 @@ public:
 	 * Queue autowalk on the walk dispatcher lane.
 	 *
 	 * Captures only the player id and a path snapshot; do not capture Player or Creature ownership here.
+	 *
+	 * @return true when the walk was admitted; false after canceling dependent walk work.
 	 */
-	void queuePlayerAutoWalk(uint32_t playerId, std::vector<Direction> listDir);
+	bool queuePlayerAutoWalk(uint32_t playerId, std::vector<Direction> listDir);
 	void playerAutoWalk(uint32_t playerId, const std::vector<Direction> &listDir);
 	void forcePlayerAutoWalk(uint32_t playerId, const std::vector<Direction> &listDir);
 	void playerStopAutoWalk(uint32_t playerId);
@@ -481,6 +483,7 @@ public:
 	 * must not be treated as a generation-safe async handle.
 	 */
 	void checkCreatures();
+	bool queueMonsterPostThink(uint32_t monsterId, bool playerVisible);
 	void checkLight();
 
 	bool combatBlockHit(CombatDamage &damage, const std::shared_ptr<Creature> &attacker, const std::shared_ptr<Creature> &target, bool checkDefense, bool checkArmor, bool field, bool condition = false);
