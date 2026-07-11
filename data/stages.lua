@@ -5,84 +5,59 @@ experienceStages = {
 	{
 		minlevel = 1,
 		maxlevel = 8,
-		multiplier = 7,
+		multiplier = 1,
 	},
 	{
 		minlevel = 9,
-		maxlevel = 20,
-		multiplier = 6,
+		maxlevel = 2000,
+		multiplier = 1000,
 	},
 	{
-		minlevel = 21,
-		maxlevel = 50,
-		multiplier = 5,
-	},
-	{
-		minlevel = 51,
-		maxlevel = 100,
-		multiplier = 4,
-	},
-	{
-		minlevel = 101,
-		multiplier = 2,
+		minlevel = 2001,
+		multiplier = 10,
 	},
 }
 
 skillsStages = {
 	{
-		minlevel = 10,
-		maxlevel = 60,
-		multiplier = 15,
+		minlevel = 0,
+		maxlevel = 120,
+		multiplier = 100,
 	},
 	{
-		minlevel = 61,
-		maxlevel = 80,
+		minlevel = 121,
+		maxlevel = 140,
+		multiplier = 50,
+	},
+	{
+		minlevel = 141,
+		maxlevel = 150,
 		multiplier = 10,
 	},
 	{
-		minlevel = 81,
-		maxlevel = 110,
-		multiplier = 6,
-	},
-	{
-		minlevel = 111,
-		maxlevel = 125,
-		multiplier = 4,
-	},
-	{
-		minlevel = 126,
-		multiplier = 2,
+		minlevel = 151,
+		multiplier = 1,
 	},
 }
 
 magicLevelStages = {
 	{
 		minlevel = 0,
-		maxlevel = 60,
+		maxlevel = 120,
+		multiplier = 100,
+	},
+	{
+		minlevel = 121,
+		maxlevel = 140,
+		multiplier = 50,
+	},
+	{
+		minlevel = 141,
+		maxlevel = 150,
 		multiplier = 10,
 	},
 	{
-		minlevel = 61,
-		maxlevel = 80,
-		multiplier = 7,
-	},
-	{
-		minlevel = 81,
-		maxlevel = 100,
-		multiplier = 5,
-	},
-	{
-		minlevel = 101,
-		maxlevel = 110,
-		multiplier = 4,
-	},
-	{
-		minlevel = 111,
-		maxlevel = 125,
-		multiplier = 3,
-	},
-	{
-		minlevel = 126,
-		multiplier = 2,
+		minlevel = 151,
+		multiplier = 1,
 	},
 }
