@@ -29,14 +29,14 @@ maintainModeMessage = ""
 -- NOTE: removeBeginningWeaponAmmunition: spears, arrows, bolt have endless ammo (allows training for paladins)
 -- NOTE: refundManaOnBeginningWeapons: wand of vortex and snakebite refund mana used (allows training for mages)
 -- NOTE: loginProtectionTime in MS
-worldType = "pvp"
+worldType = "no-pvp"
 hotkeyAimbotEnabled = true
 protectionLevel = 7
 pzLocked = 60 * 1000
-removeChargesFromRunes = true
-removeChargesFromPotions = true
-removeWeaponAmmunition = true
-removeWeaponCharges = true
+removeChargesFromRunes = false
+removeChargesFromPotions = false
+removeWeaponAmmunition = false
+removeWeaponCharges = false
 removeBeginningWeaponAmmunition = true
 refundBeginningWeaponMana = false
 timeToDecreaseFrags = 24 * 60 * 60 * 1000
@@ -55,19 +55,23 @@ loginProtectionTime = 10 * 1000
 cleanProtectionZones = false
 
 -- Connection Config
--- NOTE: allowOldProtocol can allow login on 10x protocol. (11.00)
+-- NOTE: allowOldProtocol enables supported non-current protocol profiles registered by the server.
 -- NOTE: maxPlayers set to 0 means no limit
 -- NOTE: MaxPacketsPerSeconds if you change you will be subject to bugs by WPE, keep the default value of 25,
 -- It's recommended to use a range like min 50 in this function, otherwise you will be disconnected after equipping two-handed distance weapons.
 ip = "127.0.0.1"
-allowOldProtocol = false
+allowOldProtocol = true
 bindOnlyGlobalAddress = false
 loginProtocolPort = 7171
 gameProtocolPort = 7172
+-- Set legacy game ports to 0 to auto-select the next available ports after
+-- gameProtocolPort while avoiding loginProtocolPort and statusProtocolPort.
+legacy1100GameProtocolPort = 0
+legacy860GameProtocolPort = 0
 statusProtocolPort = 7171
 maxPlayers = 0
-serverName = "OTServBR-Global"
-serverMotd = "Welcome to the OTServBR-Global!"
+serverName = "ETERNIA"
+serverMotd = "Welcome to the ETERNIA!"
 statusTimeout = 5 * 1000
 replaceKickOnLogin = true
 maxPacketsPerSecond = 25
@@ -137,7 +141,7 @@ augmentStrongImpactPercent = 10
 -- NOTE: preyBonusTime: Time in seconds that players will have of prey bonus.
 -- NOTE: preyFreeRerollTime: Time in seconds that players will have to wait to get a new free prey list.
 preySystemEnabled = true
-preyFreeThirdSlot = false
+preyFreeThirdSlot = true
 preyRerollPricePerLevel = 200
 preySelectListPrice = 5
 preyBonusRerollPrice = 1
@@ -149,7 +153,7 @@ preyFreeRerollTime = 20 * 60 * 60
 -- NOTE: taskHuntingRerollPricePerLevel: Price multiplier in gold coin for rerolling task hunting list.
 -- NOTE: taskHuntingFreeRerollTime: Time in seconds that players will have to wait to get a new free task hunting list.
 taskHuntingSystemEnabled = true
-taskHuntingFreeThirdSlot = false
+taskHuntingFreeThirdSlot = true
 taskHuntingLimitedTasksExhaust = 20 * 60 * 60
 taskHuntingRerollPricePerLevel = 200
 taskHuntingSelectListPrice = 5
@@ -164,15 +168,15 @@ taskHuntingFreeRerollTime = 20 * 60 * 60
 -- NOTE: forgeFiendishLimit, limit of diabolic monsters that will be created in interval type and time, less than forgeInfluencedLimit
 -- NOTE: forgeFiendishIntervalType: "hour", "minute" or "second"
 forgeMaxItemTier = 10
-forgeCostOneSliver = 20
+forgeCostOneSliver = 5
 forgeSliverAmount = 3
-forgeCoreCost = 50
-forgeMaxDust = 225
-forgeFusionDustCost = 100
-forgeConvergenceFusionDustCost = 130
-forgeTransferDustCost = 100
-forgeConvergenceTransferCost = 160
-forgeBaseSuccessRate = 50
+forgeCoreCost = 10
+forgeMaxDust = 500
+forgeFusionDustCost = 10
+forgeConvergenceFusionDustCost = 13
+forgeTransferDustCost = 10
+forgeConvergenceTransferCost = 16
+forgeBaseSuccessRate = 80
 forgeBonusSuccessRate = 15
 forgeTierLossReduction = 50
 forgeAmountMultiplier = 3
@@ -208,11 +212,11 @@ transcendenceAvatarDuration = 7000
 -- Bestiary & Bosstiary system
 -- NOTE: bestiaryKillMultiplier, multiplier value of monster killed, default 1
 -- NOTE: bosstiaryKillMultiplier, multiplier value of boss killed, default 1
-bestiaryKillMultiplier = 1
-bosstiaryKillMultiplier = 1
+bestiaryKillMultiplier = 5
+bosstiaryKillMultiplier = 5
 bestiaryRateCharmShopPrice  = 1.0
 boostedBossSlot = true
-boostedBossLootBonus = 250
+boostedBossLootBonus = 1000
 boostedBossKillBonus = 3
 
 -- Hazard system
@@ -249,24 +253,24 @@ pvpMaxLevelDifference = 0
 -- NOTE: set wheelSystemEnabled = false to disable the wheel of destiny
 -- NOTE: only the wheel points are modified, all other data is on the client executable and cannot be modified
 wheelSystemEnabled = true
-wheelPointsPerLevel = 1
+wheelPointsPerLevel = 2
 -- NOTE: monkQuestTotalShrines uses the same completion threshold used by the server storage check.
 monkQuestTotalShrines = 11
 wheelMonkQuestBonus = 10
 
 -- Gem Atelier
-wheelAtelierRotateLesserCost = 125000
-wheelAtelierRotateRegularCost = 250000
-wheelAtelierRotateGreaterCost = 500000
+wheelAtelierRotateLesserCost = 1250
+wheelAtelierRotateRegularCost = 2500
+wheelAtelierRotateGreaterCost = 5000
 
-wheelAtelierRevealLesserCost = 125000
-wheelAtelierRevealRegularCost = 1000000
-wheelAtelierRevealGreaterCost = 6000000
+wheelAtelierRevealLesserCost = 1250
+wheelAtelierRevealRegularCost = 10000
+wheelAtelierRevealGreaterCost = 60000
 
 -- Familiar system
 -- NOTE: the time will be divided by 2 to get half the value, the familiar lasts 15 minutes by default and the cooldown of the spell is 30 minutes
 -- Only change it here if you know what you are doing or to make testing easier with familiars
-familiarTime = 30
+familiarTime = 60
 
 partyAutoShareExperience = true
 -- partyShareRangeMultiplier: the range of the party share experience, default 3/2 (1.5)
@@ -301,22 +305,22 @@ onlyPremiumAccount = false
 -- NOTE: enableSupportOutfit enable GODS and GMS to select support outfit (gamemaster, customer support or community manager)
 depotChest = 4
 autoLoot = false
-autoBank = false
+autoBank = true
 toggleGoldPouchAllowAnything = false
 toggleGoldPouchQuickLootOnly = false
 toggleServerIsRetroPVP = false
-toggleTravelsFree = false
+toggleTravelsFree = true
 buyAolCommandFee = 0
 buyBlessCommandFee = 0
 teleportPlayerToVocationRoom = true
 toggleReceiveReward = false
 randomMonsterSpawn = false
-lootPouchMaxLimit = 2000
+lootPouchMaxLimit = 5000
 quickLootMaxCorpses = 30
 storeInboxMaxLimit = 2000
 enablePlayerPutItemInAmmoSlot = false
 startStreakLevel = 0
-showLootsInBestiary = false
+showLootsInBestiary = true
 minTownIdToBankTransferFromMain = 4
 enableSupportOutfit = true
 
@@ -337,14 +341,14 @@ allowReload = false
 -- Stamina in Trainers
 staminaTrainer = false
 staminaTrainerDelay = 5
-staminaTrainerGain = 1
+staminaTrainerGain = 2
 -- Stamina in PZ
 staminaPz = false
 staminaOrangeDelay = 1
-staminaGreenDelay = 5
+staminaGreenDelay = 2
 staminaPzGain = 1
 -- Max players allowed on a dummy.
-maxAllowedOnADummy = 1
+maxAllowedOnADummy = 10
 
 -- Save interval per time
 -- NOTE: toggleSaveInterval: true = enable the save interval, false = disable the save interval
@@ -418,7 +422,7 @@ pushWhenAttacking = false
 -- Note: If toggleDownloadMap is set to false, the mapDownloadUrl will not be used.
 -- Note: If a map with the same name already exists in the world folder, the map will not be downloaded, even if toggleDownloadMap is set to true.
 toggleDownloadMap = true
-mapDownloadUrl = "https://github.com/opentibiabr/canary/releases/download/v3.6.0/otservbr.otbm"
+mapDownloadUrl = "https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm"
 mapName = "otservbr"
 mapAuthor = "OpenTibiaBR"
 
@@ -469,7 +473,7 @@ resetSessionsOnStartup = false
 -- NOTE: experienceDisplayRates: set to false to ignore exp rate or true to include exp rate
 -- NOTE: disableLegacyRaids: set to true to disable legacy XML raids
 allowChangeOutfit = true
-toggleMountInProtectionZone = false
+toggleMountInProtectionZone = true
 freePremium = false
 kickIdlePlayerAfterMinutes = 15
 maxMessageBuffer = 4
@@ -495,6 +499,11 @@ skulledDeathLoseStoreItem = false
 experienceDisplayRates = true
 disableLegacyRaids = false
 disableMonsterArmor = false
+-- Benchmark-only monster stress flags. Keep disabled in production.
+-- monsterPerfTestForceActive keeps monsters out of idle state even without players or targets nearby.
+-- monsterPerfTestFriendlyFire lets non-summon monsters target other non-summon monsters and prefer random target selection.
+monsterPerfTestForceActive = false
+monsterPerfTestFriendlyFire = false
 minElementalResistance = -200
 maxElementalResistance = 200
 maxDamageReflection = 200
@@ -539,16 +548,16 @@ sortLootByChance = false
 -- NOTE: rateExp, rateSkill and rateMagic is used when 'rateUseStages = false' - or a fallback only
 -- To configure rates see file data/stages.lua
 -- lowLevelBonusExp works up to level 50
-rateUseStages = false
-lowLevelBonusExp = 50
-rateExp = 1
-rateSkill = 1
-rateLoot = 1
-rateMagic = 1
-rateSpawn = 1
+rateUseStages = true
+lowLevelBonusExp = 5000
+rateExp = 1000
+rateSkill = 10
+rateLoot = 10
+rateMagic = 10
+rateSpawn = 10
 
 -- Killing in the name of Quest
-rateKillingInTheNameOfPoints = 1
+rateKillingInTheNameOfPoints = 10
 
 -- Today regeneration condition over an loop every 1 second,
 -- So values which should regenerated less then 1 second or won't will work
